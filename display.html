@@ -62,6 +62,36 @@
     0%, 100% { box-shadow: 0 3px 12px rgba(255,0,0,0.5), 0 0 0 0 rgba(255,0,0,0.45); }
     50% { box-shadow: 0 3px 12px rgba(255,0,0,0.5), 0 0 0 8px rgba(255,0,0,0); }
   }
+
+  /* ===== Ver2移行のお知らせバナー（ヘッダー直下に大きく表示） ===== */
+  .migrationBanner { max-width: 1200px; margin: 0 auto 20px; }
+  a.migrationBannerLink {
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+    width: 100%; padding: 16px 22px; border-radius: 14px; text-decoration: none;
+    background: linear-gradient(135deg, #ff5a5a, #d90000);
+    color: #fff; font-size: 20px; font-weight: 900; letter-spacing: 1px; text-align: center;
+    border: 2px solid #ffd0d0;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.45);
+    box-shadow: 0 4px 18px rgba(255,0,0,0.55), 0 0 0 0 rgba(255,61,61,0.5);
+    animation: migrationPulse 2.2s ease-in-out infinite;
+    transition: transform 0.15s ease, filter 0.15s ease;
+  }
+  a.migrationBannerLink:hover { transform: scale(1.015); filter: brightness(1.08); }
+  .migrationBannerLink .migrationIcon { font-size: 24px; flex-shrink: 0; }
+  .migrationBannerLink .migrationArrow { font-size: 22px; flex-shrink: 0; }
+  @keyframes migrationPulse {
+    0%, 100% { box-shadow: 0 4px 18px rgba(255,0,0,0.55), 0 0 0 0 rgba(255,61,61,0.5); }
+    50% { box-shadow: 0 4px 18px rgba(255,0,0,0.55), 0 0 0 10px rgba(255,61,61,0); }
+  }
+  @media (max-width: 640px) {
+    a.migrationBannerLink { font-size: 15px; padding: 13px 14px; gap: 8px; letter-spacing: 0.3px; }
+    .migrationBannerLink .migrationIcon { font-size: 18px; }
+    .migrationBannerLink .migrationArrow { font-size: 18px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    a.migrationBannerLink { animation: none; }
+  }
+
   h1 { text-align: center; font-size: 28px; letter-spacing: 1.5px; margin: 0; font-weight: 800; }
   .sub { text-align: center; color: #9aa5c0; font-size: 12px; margin-bottom: 10px; }
   .adSlotWrap {
@@ -609,6 +639,15 @@
     カードチャンネルもやってるよ
   </a>
 </nav>
+
+<!-- ===== Ver2移行のお知らせ（目立つ位置に固定表示） ===== -->
+<div class="migrationBanner">
+  <a class="migrationBannerLink" href="https://holocardapp-ver2.horokachokkura.workers.dev/" target="_blank" rel="noopener">
+    <span class="migrationIcon" aria-hidden="true">📢</span>
+    <span>まとめサイトVer2に移行しました</span>
+    <span class="migrationArrow" aria-hidden="true">▶</span>
+  </a>
+</div>
 
 <div class="shootingStarsField" aria-hidden="true">
   <span class="shootingStar"></span>
